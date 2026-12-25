@@ -1,12 +1,14 @@
 # Sports science portfolio
 
-Twenty-eight projects that turn rugby league training data into clear coaching decisions: who needs a fast run, who is tired, what a drill costs, and whether training worked.
+Projects that turn rugby league training data into clear coaching decisions: who needs a fast run, who is tired, what a drill costs, and whether training worked.
 
 ![The portfolio home page](preview.png)
 
 **[Open the live site](https://toginky.github.io/sports-science-portfolio/)**
 
-`index.html` is the whole site. Open it in a browser. Each project opens with what it helps staff do, then a demo, then how it was built.
+Scroll and a cloud of dots turns from a sprinter into each project's data. Every project has a demo you can play with.
+
+Open `index.html` in a browser, no build step. `scene.js` draws the dots with plain WebGL, `projects.js` holds the projects and demos, `app.js` runs the page and `style.css` is the look.
 
 `examples/` has the core methods in Python and R, with tests:
 
