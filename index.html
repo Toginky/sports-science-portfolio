@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Kit sports science portfolio</title>
-<meta name="description" content="A sports science portfolio for professional rugby league. Browse 28 projects by job area, open each one for the problem, the build and a working demo you can drag and change, all on made-up player data. Deep green pitch look with a live GPS tracking picture at the top. Also a performance science case study site or data portfolio.">
+<meta name="description" content="A sports science portfolio for professional rugby league. Browse the projects by job area, open each one for the problem, the build and a working demo you can drag and change, all on made-up player data. Deep green pitch look with a live GPS tracking picture at the top. Also a performance science case study site or data portfolio.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
 <style>
@@ -61,7 +61,7 @@ pre{background:#0f2a1c;color:#e6f2e9;padding:18px;overflow-x:auto;font:14px/1.5 
 <main id="home">
 <section class="band green hero"><div class="in">
 <div><h1>I turn rugby league training data into clear coaching decisions</h1>
-<p>I'm Kit, a sport scientist who builds. These 28 projects help staff see who needs a fast run, who is tired, what a drill costs and whether training worked.</p>
+<p>I'm Kit, a sport scientist who builds. My projects show who needs a fast run, who is tired, what a drill costs and whether training worked.</p>
 <a class="go" href="#work">See every project</a><a class="go o" href="https://github.com/Toginky">Code on GitHub</a></div>
 <div><canvas id="pitch" role="img" aria-label="Thirteen made-up players chasing a kick on a rugby league field, coloured by speed"></canvas>
 <div id="read"></div><p class="note" style="margin-bottom:0">A made-up kick chase. Tap a player to follow them. Every player and number on this site is invented.</p></div>
@@ -249,7 +249,7 @@ ro=new ResizeObserver(es=>es.forEach(e=>{const o=live.find(z=>z.el==e.target);if
 mount=(el,id,m)=>{const o={el,id,m,w:0};live.push(o);paint(o);ro.observe(el)};
 $('#feat').innerHTML=J.slice(0,6).map(j=>`<a href="#${j.id}"><h3>${j.t}</h3><p>${j.l}</p><div class="demo" data-f="${j.id}"></div></a>`).join('');
 let ar=-1;const list=()=>{const q=$('#q').value.trim().toLowerCase(),m=J.filter(j=>(ar<0||j.a==ar)&&(!q||[j.t,j.l,j.k,j.p,A[j.a],j.s,...j.b].join(' ').toLowerCase().includes(q)));
-$('#chips').innerHTML=['All',...A].map((a,i)=>`<button data-a="${i-1}" aria-pressed="${ar==i-1}">${a} ${i?J.filter(j=>j.a==i-1).length:J.length}</button>`).join('');
+$('#chips').innerHTML=['All',...A].map((a,i)=>`<button data-a="${i-1}" aria-pressed="${ar==i-1}">${a}</button>`).join('');
 $('#list').innerHTML=A.map((a,i)=>{const r=m.filter(j=>j.a==i);return r.length?`<div class="area"><h2>${a}</h2>${r.map(j=>`<a class="row" href="#${j.id}"><h3>${j.t}</h3><p>${j.l}</p><span class="st ${j.s!='Working'?'u':''}">${j.s}</span></a>`).join('')}</div>`:''}).join('')||'<p>Nothing matches. Try a shorter word.</p>'};
 $('#q').oninput=list;$('#chips').onclick=e=>{const b=e.target.closest('button');if(b){ar=+b.dataset.a;list();$(`[data-a="${ar}"]`).focus()}};
 const show=()=>{const id=location.hash.slice(1),i=J.findIndex(j=>j.id==id),j=J[i];$('#home').hidden=!!j;$('#one').hidden=!j;live.splice(0).forEach(o=>ro.unobserve(o.el));
