@@ -21,7 +21,7 @@ header nav{pointer-events:auto;display:flex;background:var(--white);border:2px s
 header a{padding:0 16px;min-height:44px;display:flex;align-items:center;font-weight:700;font-size:16px;text-decoration:none;border-radius:999px;transition:background .2s,color .2s}
 header a:hover{background:var(--ink);color:#fff}
 .blue{background:var(--blue)}.orange{background:var(--orange)}.ink{background:var(--ink);color:#fff}.white{background:var(--white)}
-.sc{height:185svh}.sc.hero{height:150svh}
+.sc{height:112svh}.sc.hero{height:106svh}
 .pin{position:sticky;top:0;z-index:3;height:100svh;padding:90px max(5vw,20px) 40px;display:grid;grid-template-columns:minmax(0,41fr) minmax(0,59fr);align-items:center;cursor:grab;touch-action:pan-y;contain:layout paint style}
 .drag .pin{cursor:grabbing}
 .pin>div{cursor:auto}
