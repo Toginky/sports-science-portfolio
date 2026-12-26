@@ -14,7 +14,7 @@ dot:(a,b,c,r=4,o=1)=>`<circle cx="${f(X(a),1)}" cy="${f(Y(b),1)}" r="${r}" fill=
 txt:(a,b,t,an='start',dy=-8)=>`<text class="b" x="${X(a)}" y="${Y(b)+dy}" text-anchor="${an}">${t}</text>`}};
 const H='var(--hot)',Bl='var(--chart)',So='var(--soft)',K='var(--ink)';
 const big=a=>`<div class="big">${a.map(([b,t,h])=>`<div class="${h?'h':''}"><b>${b}</b>${t}</div>`).join('')}</div>`;
-const sl=(id,k,t,a,b,s,u='')=>`<label>${t}: ${S[id][k]}${u}<input type="range" id="${id}-${k}" data-s="${id}.${k}" min="${a}" max="${b}" step="${s}" value="${S[id][k]}"></label>`;
+const sl=(id,k,t,a,b,s,u='')=>`<label>${t}: ${f(S[id][k],s>=1?0:s>=.1?1:2)}${u}<input type="range" id="${id}-${k}" data-s="${id}.${k}" min="${a}" max="${b}" step="any" value="${S[id][k]}"></label>`;
 const pick=(id,k,o)=>`<div class="tools" style="margin:0">${o.map(v=>`<button data-p="${id}.${k}.${v}" aria-pressed="${S[id][k]==v}">${v}</button>`).join('')}</div>`;
 const ctl=(m,h)=>m?'':`<div class="ctl">${h}</div>`;
 const hb=(n,v,mx,l,hot,mark)=>`<div class="hb"><span>${n}</span><div class="trk"><i class="${hot?'f':''}" style="width:${Math.min(100,v/mx*100)}%"></i>${mark?`<em style="left:${mark/mx*100}%"></em>`:''}</div><span>${l}</span></div>`;
@@ -34,7 +34,7 @@ top.forEach(t=>b+=p.dot(t[0],t[1],Bl,4));b+=p.line([[0,A],[V,0]],H,3.5)+p.txt(0.
 let t=0;while(V*(t-tau*(1-Math.exp(-t/tau)))<20)t+=.005;
 return ctl(m,sl('insitu','a','Drive off the mark',6,9,.1,' m/s²')+sl('insitu','s','Top-end speed',8,10.6,.1,' m/s'))+big([[f(A,1),'m/s², max acceleration'],[f(V,1),'m/s, max speed'],[f(t,2)+' s','modelled 20 m',1]])+p.svg(b)+'<p class="note">Grey: every acceleration in training. Blue: the best efforts at each speed, which the line is fitted to.</p>'};
 S.hr={g:6};{const r=rnd(8),n=180,sp=rng(n,i=>{const c=i%30;return c<18?3.6+1.6*Math.sin(i/2.3)+r()*1.1:1+r()*.7}),run=(g,b,t,s0)=>{let h=s0;return sp.map(v=>h+=(b+g*v-h)*(5/t))},tr=run(19,82,55,110).map(v=>v+gs(r)*1.6);
-D.hr=(el,m)=>{const g=S.hr.g*12,a=70,z=Math.min(n-6,a+g),md=run(16.5,94,65,112),e0=tr[a]-md[a],e1=tr[z]-md[z],L=[],M=[];for(let i=a;i<=z;i++){const u=(i-a)/(z-a);L.push([i/12,tr[a]+(tr[z]-tr[a])*u]);M.push([i/12,md[i]+e0+(e1-e0)*u])}
+D.hr=(el,m)=>{const g=Math.round(S.hr.g*12),a=70,z=Math.min(n-6,a+g),md=run(16.5,94,65,112),e0=tr[a]-md[a],e1=tr[z]-md[z],L=[],M=[];for(let i=a;i<=z;i++){const u=(i-a)/(z-a);L.push([i/12,tr[a]+(tr[z]-tr[a])*u]);M.push([i/12,md[i]+e0+(e1-e0)*u])}
 const er=q=>mean(q.map((c,j)=>Math.abs(c[1]-tr[a+j]))),p=plot(el,m?250:320,[0,15],[80,200],[0,5,10,15],[80,120,160,200],'Minutes','Heart rate (bpm)'),T=tr.map((v,i)=>[i/12,v]);
 return ctl(m,sl('hr','g','Strap drops out for',1,8,1,' min'))+big([[f(er(M),1),'bpm error, movement fill',1],[f(er(L),1),'bpm error, straight line']])+p.svg(`<rect x="${p.X(a/12)}" y="26" width="${p.X(z/12)-p.X(a/12)}" height="${(m?250:320)-70}" fill="var(--line)" opacity=".6"/>`+p.line(T.slice(a,z+1),So,2,'3 4')+p.line(T.slice(0,a+1),K)+p.line(T.slice(z),K)+p.line(L,Bl,2.5,'9 6')+p.line(M,H,3))+'<p class="note">Black: strap reading. Orange: fill from movement. Blue dashes: straight line. Grey dots: what the heart really did.</p>'}}
 S.chase={v:'Every chase'};{const r=rnd(21),pl=rng(8,i=>({n:P(i),m:8.3+r()*1.7,t:1.1+r()*.6,c:rng(8,j=>Math.min(94,88-i*2.6-j*(.4+r()*1.3)+gs(r)*2.4))}));
@@ -110,54 +110,3 @@ const J=[
 ['sauna','Sauna guides for players',5,'Working','Evidence review, design','Players know what to do in the sauna, and when to stay out.','Plenty of gyms have a sauna and no agreed way to use it.',['Reviewed heat research in team sport.','Wrote step-by-step guides for before and after training.','Kept the references in a separate staff document.'],'Players get the steps. Staff get the evidence and its limits.'],
 ['pd','Teaching: hamstring field prep',5,'Working','Slides','Helps young staff explain why an exercise is there, as well as how to do it.','It\'s easy to name exercises and hard to say why they come in that order.',['A path back to speed in four stages.','Every point goes from a finding to what it means on the field.','Also presented research on strength and tackling to coaches.'],'Every reference was looked up and checked before it went on a slide.']
 ].map(([id,t,a,s,k,l,p,b,d])=>({id,t,a,s,k,l,p,b,d}));
-const G={gps:'gps-session-report',insitu:'speed-profile-from-training',hr:'heart-rate-gap-fill',chase:'kick-chase-analysis',force:'jump-force-trace'};
-const C={rhie:['Python',`def repeat_bouts(starts, max_gap=21, min_efforts=3):
-    """Group hard efforts (start times in seconds) into bouts."""
-    bouts, run = [], []
-    for t in sorted(starts):
-        if run and t - run[-1] >= max_gap:
-            if len(run) >= min_efforts:
-                bouts.append(run)
-            run = []
-        run.append(t)
-    if len(run) >= min_efforts:
-        bouts.append(run)
-    return bouts`],
-insitu:['R',`# d: one row per best effort, speed v (m/s) and acceleration a (m/s2)
-fit_profile <- function(d) {
-  m  <- lm(a ~ v, data = d)
-  A0 <- unname(coef(m)[1])          # acceleration at zero speed
-  S0 <- -A0 / unname(coef(m)[2])    # speed where acceleration hits zero
-  c(A0 = A0, S0 = S0, r2 = summary(m)$r.squared)
-}`],
-force:['Python',`import numpy as np
-
-def jump_height(force, hz, body_weight):
-    """Height (m) from force (N), standing still up to take-off."""
-    mass = body_weight / 9.81
-    accel = (np.asarray(force) - body_weight) / mass
-    takeoff_speed = np.sum((accel[1:] + accel[:-1]) / 2) / hz
-    return takeoff_speed ** 2 / (2 * 9.81)`],
-jump:['Python',`import numpy as np
-
-def against_expected(jumps):
-    """jumps: players x days, today last. % away from expected."""
-    usual = np.nanmean(jumps[:, :-1], axis=1)
-    today = jumps[:, -1] / usual
-    squad_shift = np.nanmedian(today)
-    return (today / squad_shift - 1) * 100`],
-learn:['Python',`def expected_rate(rates, half_life=3):
-    """Newest rate last. Weight halves every half_life uses."""
-    n = len(rates)
-    weights = [0.5 ** ((n - 1 - i) / half_life) for i in range(n)]
-    return sum(r * w for r, w in zip(rates, weights)) / sum(weights)`],
-hr:['Python',`import numpy as np
-
-def fill_gap(hr, model_hr, start, end):
-    """Fill hr[start+1:end] from a model, pinned to real HR at both edges."""
-    hr = np.array(hr, float)
-    idx = np.arange(start, end + 1)
-    miss = np.interp(idx, [start, end],
-                     [hr[start] - model_hr[start], hr[end] - model_hr[end]])
-    hr[start + 1:end] = (np.asarray(model_hr)[idx] + miss)[1:-1]
-    return hr`]};
